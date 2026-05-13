@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Shield, Wallet, BarChart3, Settings, PlusCircle, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { useWallet } from "@/hooks/use-wallet";
 
 const navigation = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -17,6 +18,7 @@ const navigation = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { address, isConnected, connect, disconnect } = useWallet();
 
   return (
     <div className="flex min-h-screen bg-background">
@@ -56,9 +58,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {navigation.find((item) => item.href === pathname)?.name || "Spectra"}
           </h1>
           <div className="flex items-center gap-4">
-            <Button variant="outline" size="sm">
-              Connect Wallet
-            </Button>
+            {isConnected ? (
+              <div className="flex items-center gap-4">
+                <span className="text-xs font-mono text-muted-foreground">
+                  {address?.slice(0, 6)}...{address?.slice(-4)}
+                </span>
+                <Button variant="outline" size="sm" onClick={disconnect}>
+                  Disconnect
+                </Button>
+              </div>
+            ) : (
+              <Button variant="outline" size="sm" onClick={connect}>
+                Connect Wallet
+              </Button>
+            )}
           </div>
         </header>
         <main className="flex-1 p-8 overflow-auto">

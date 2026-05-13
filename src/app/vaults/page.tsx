@@ -1,9 +1,31 @@
+"use client";
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Shield, Plus } from "lucide-react";
+import { Shield, Plus, Loader2 } from "lucide-react";
 import Link from "next/link";
+import { useVaults } from "@/hooks/use-vaults";
+import { Badge } from "@/components/ui/badge";
 
 export default function VaultsPage() {
+  const { data: vaults, isLoading, error } = useVaults();
+
+  if (isLoading) {
+    return (
+      <div className="flex h-64 items-center justify-center">
+        <Loader2 className="h-8 w-8 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-12">
+        <p className="text-destructive">Failed to load vaults. Please try again later.</p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -16,12 +38,8 @@ export default function VaultsPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {[
-          { name: "Blue-Chip Basket", tvl: "$540K", apr: "12%", status: "Active" },
-          { name: "Stable Yield", tvl: "$2.1M", apr: "6.5%", status: "Active" },
-          { name: "DeFi Growth", tvl: "$120K", apr: "24%", status: "Paused" },
-        ].map((vault) => (
-          <Card key={vault.name}>
+        {vaults?.map((vault) => (
+          <Card key={vault.id}>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-lg font-bold">{vault.name}</CardTitle>
               <Shield className="h-4 w-4 text-muted-foreground" />
@@ -30,21 +48,21 @@ export default function VaultsPage() {
               <div className="mt-4 space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">TVL</span>
-                  <span className="font-medium">{vault.tvl}</span>
+                  <span className="font-medium">${vault.tvl.toLocaleString()}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">APR</span>
-                  <span className="font-medium text-green-500">{vault.apr}</span>
+                  <span className="font-medium text-green-500">{vault.apr}%</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Status</span>
-                  <span className={vault.status === "Active" ? "text-green-500" : "text-yellow-500"}>
+                  <Badge variant={vault.status === "Active" ? "success" : "warning"}>
                     {vault.status}
-                  </span>
+                  </Badge>
                 </div>
               </div>
               <Button className="w-full mt-6" variant="outline" asChild>
-                <Link href={`/vaults/${vault.name.toLowerCase().replace(" ", "-")}`}>
+                <Link href={`/vaults/${vault.id}`}>
                   View Details
                 </Link>
               </Button>
