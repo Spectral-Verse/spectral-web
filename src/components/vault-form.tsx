@@ -11,23 +11,61 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Plus, Trash2, Shield, Info } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
+/**
+ * Validation schema for a single asset allocation.
+ * 
+ * Each asset in the basket must have a valid Stellar contract address
+ * and a non-zero target weight.
+ */
 const allocationSchema = z.object({
+  /** 
+   * The 56-character Stellar public key or contract ID.
+   * Example: CAS3J7GYCC...
+   */
   asset: z.string().min(56, "Invalid Stellar address").max(56),
-  targetBps: z.number().min(1).max(10000),
+  /** 
+   * The target weight in basis points.
+   * 100 bps = 1%. 10,000 bps = 100%.
+   */
+  targetBps: z.number().min(1, "Weight must be positive").max(10000),
 });
 
+/**
+ * Validation schema for the complete vault creation form.
+ * 
+ * Enforces strict types and constraints for all vault parameters to 
+ * ensure the resulting contract call succeeds on-chain.
+ */
 const vaultSchema = z.object({
+  /** Human-readable name for the vault (e.g., "Spectra Tech Index"). */
   name: z.string().min(3, "Name must be at least 3 characters"),
+  /** URL pointing to off-chain strategy documentation or metadata JSON. */
   metadataUrl: z.string().url("Invalid metadata URL"),
+  /** Address that will have administrative permissions (Status, Fees). */
   manager: z.string().min(56, "Invalid manager address").max(56),
+  /** Address that can perform rebalancing actions (Allocation updates). */
   rebalanceAuthority: z.string().min(56, "Invalid authority address").max(56),
+  /** The primary asset used for internal valuation of vault shares. */
   baseAsset: z.string().min(56, "Invalid base asset address").max(56),
+  /** Annual management fee in basis points (capped at 5%). */
   managementFeeBps: z.number().min(0).max(500),
+  /** Initial basket composition and target weights (must sum to 10k). */
   allocations: z.array(allocationSchema).min(1, "At least one asset is required"),
 });
 
 type VaultFormValues = z.infer<typeof vaultSchema>;
 
+/**
+ * A comprehensive form component for creating new Spectra asset basket vaults.
+ * 
+ * Features:
+ * - Real-time validation using Zod and React Hook Form.
+ * - Dynamic addition/removal of asset allocations.
+ * - Automated basis point summation and validation.
+ * - Responsive layout using Tailwind CSS and Radix UI.
+ * 
+ * @returns A JSX element representing the vault creation interface.
+ */
 export function VaultForm() {
   const [allocations, setAllocations] = useState<z.infer<typeof allocationSchema>[]>([
     { asset: "", targetBps: 10000 },
@@ -41,16 +79,37 @@ export function VaultForm() {
     }
   });
 
+  /**
+   * Calculates the current total sum of basis points across all allocations.
+   * This value is used to provide visual feedback to the user.
+   */
   const totalBps = allocations.reduce((sum, a) => sum + a.targetBps, 0);
 
+  /**
+   * Adds a new empty asset allocation field to the form.
+   * This allows strategy creators to build multi-asset baskets.
+   */
   const addAllocation = () => {
     setAllocations([...allocations, { asset: "", targetBps: 0 }]);
   };
 
+  /**
+   * Removes an asset allocation field at the specified index.
+   * 
+   * @param index - The index of the allocation to remove from the state array.
+   */
   const removeAllocation = (index: number) => {
     setAllocations(allocations.filter((_, i) => i !== index));
   };
 
+  /**
+   * Handles form submission and performs final validation.
+   * 
+   * If validation passes, this would typically interact with the Spectra SDK
+   * to build a `create_vault` transaction for the user to sign.
+   * 
+   * @param data - The validated form data matching `VaultFormValues`.
+   */
   const onSubmit = (data: VaultFormValues) => {
     if (totalBps !== 10000) {
       alert("Total allocation must be exactly 10,000 basis points (100%)");
