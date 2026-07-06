@@ -1,6 +1,6 @@
 # Roadmap
 
-Spectra Web is an evolving platform for on-chain asset management.
+Spectral Web is an evolving platform for on-chain asset management.
 
 ## Future Improvements
 

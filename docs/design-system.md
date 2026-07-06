@@ -1,6 +1,6 @@
 # Design System
 
-Spectra Web uses a professional, high-contrast dashboard aesthetic.
+Spectral Web uses a professional, high-contrast dashboard aesthetic.
 
 ## Foundations
 
