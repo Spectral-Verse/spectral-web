@@ -39,7 +39,7 @@ export default function PositionsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2">
         <h2 className="text-3xl font-bold tracking-tight">Your Positions</h2>
-        <p className="text-muted-foreground">Manage your participation across Spectra vaults.</p>
+        <p className="text-muted-foreground">Manage your participation across Spectral vaults.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

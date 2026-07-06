@@ -37,7 +37,7 @@ const allocationSchema = z.object({
  * ensure the resulting contract call succeeds on-chain.
  */
 const vaultSchema = z.object({
-  /** Human-readable name for the vault (e.g., "Spectra Tech Index"). */
+  /** Human-readable name for the vault (e.g., "Spectral Tech Index"). */
   name: z.string().min(3, "Name must be at least 3 characters"),
   /** URL pointing to off-chain strategy documentation or metadata JSON. */
   metadataUrl: z.string().url("Invalid metadata URL"),
@@ -105,7 +105,7 @@ export function VaultForm() {
   /**
    * Handles form submission and performs final validation.
    * 
-   * If validation passes, this would typically interact with the Spectra SDK
+   * If validation passes, this would typically interact with the Spectral SDK
    * to build a `create_vault` transaction for the user to sign.
    * 
    * @param data - The validated form data matching `VaultFormValues`.

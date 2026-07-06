@@ -7,7 +7,7 @@ import { Providers } from "@/components/providers";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Spectra | On-chain Asset Baskets",
+  title: "Spectral | On-chain Asset Baskets",
   description: "Transparent on-chain asset basket vaults on Stellar.",
 };
 

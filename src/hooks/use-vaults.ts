@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { MOCK_VAULTS } from "@/lib/mock-data";
 
 /**
- * Hook for fetching and managing the list of all available Spectra vaults.
+ * Hook for fetching and managing the list of all available Spectral vaults.
  * Integrates with TanStack Query for caching and loading states.
  * 
  * @returns Query object containing vault data, loading, and error states.
@@ -15,7 +15,7 @@ export function useVaults() {
     queryFn: async () => {
       // Logic for fetching vaults from the indexer API.
       // Falls back to mock data if the indexer URL is not configured.
-      // const res = await fetch(`${process.env.NEXT_PUBLIC_SPECTRA_INDEXER_URL}/v1/vaults`);
+      // const res = await fetch(`${process.env.NEXT_PUBLIC_SPECTRAL_INDEXER_URL}/v1/vaults`);
       // return res.json();
       
       // Artificial delay to simulate real-world network latency
@@ -26,7 +26,7 @@ export function useVaults() {
 }
 
 /**
- * Hook for fetching details of a single Spectra vault by its ID.
+ * Hook for fetching details of a single Spectral vault by its ID.
  * 
  * @param id - The unique 32-byte identifier of the vault.
  * @returns Query object for the specific vault.

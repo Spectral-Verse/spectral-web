@@ -1,6 +1,6 @@
 import { SorobanRpc, Contract, nativeToScVal, scValToNative } from "@stellar/stellar-sdk";
 
-export class SpectraClient {
+export class SpectralClient {
   private server: SorobanRpc.Server;
   private contractId: string;
 
